@@ -9,9 +9,16 @@ import { PropertyCard } from "@/components/properties/PropertyCard";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { CompanyCard } from "@/components/companies/CompanyCard";
 import { AgentCard } from "@/components/agents/AgentCard";
-import { Button } from "@/components/ui/button";
+import { PopularAreas } from "@/components/home/PopularAreas";
+import { TrustSection } from "@/components/home/TrustSection";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { motion } from "framer-motion";
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 22 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.55, delay, ease: "easeOut" as const },
+});
 
 export default function Home() {
   const { data: featuredProperties } = useGetFeaturedProperties({ limit: 6 });
@@ -23,33 +30,37 @@ export default function Home() {
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background pb-16 md:pb-0">
       <Navbar />
-      
-      {/* Hero Section */}
-      <section className="relative pt-24 pb-32 overflow-hidden flex flex-col items-center justify-center min-h-[70vh]">
+
+      {/* ── Hero ── */}
+      <section className="relative pt-24 pb-32 overflow-hidden flex flex-col items-center justify-center min-h-[72vh]">
         <div className="absolute inset-0 bg-primary z-0" />
         <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80')] bg-cover bg-center mix-blend-overlay" />
-        
+        {/* subtle bottom fade */}
+        <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-background to-transparent z-10" />
+
         <div className="container relative z-10 mx-auto px-4 text-center">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+          <motion.p
+            {...fadeUp(0)}
+            className="text-accent text-sm font-semibold uppercase tracking-widest mb-5"
+          >
+            Bangladesh's Premier Luxury Marketplace
+          </motion.p>
+          <motion.h1
+            {...fadeUp(0.07)}
             className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 leading-tight max-w-4xl mx-auto"
           >
-            Discover Bangladesh's Finest <span className="text-accent">Real Estate</span>
+            Discover Bangladesh's Finest{" "}
+            <span className="text-accent">Real Estate</span>
           </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-lg md:text-xl text-gray-300 mb-12 max-w-2xl mx-auto"
+          <motion.p
+            {...fadeUp(0.14)}
+            className="text-lg md:text-xl text-white/70 mb-12 max-w-2xl mx-auto"
           >
             The premium marketplace for luxury homes, commercial spaces, and exclusive projects in Dhaka and beyond.
           </motion.p>
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+
+          <motion.div
+            {...fadeUp(0.21)}
             className="max-w-4xl mx-auto bg-white p-4 md:p-6 rounded-2xl md:rounded-[2rem] shadow-2xl"
           >
             <Tabs defaultValue="buy" className="w-full mb-6">
@@ -67,17 +78,17 @@ export default function Home() {
       <StatsBadge />
 
       <main className="flex-1">
-        {/* Featured Properties */}
+        {/* ── Premium Collection ── */}
         {featuredProperties && featuredProperties.length > 0 && (
           <section className="py-20 bg-background">
             <div className="container mx-auto px-4">
-              <SectionHeader 
-                title="Premium Collection" 
+              <SectionHeader
+                title="Premium Collection"
                 subtitle="Exclusive properties curated for the discerning buyer"
                 viewAllLink="/buy"
               />
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {featuredProperties.map(property => (
+                {featuredProperties.map((property) => (
                   <PropertyCard key={property.id} property={property} />
                 ))}
               </div>
@@ -85,17 +96,20 @@ export default function Home() {
           </section>
         )}
 
-        {/* Featured Projects */}
+        {/* ── Popular Areas ── */}
+        <PopularAreas />
+
+        {/* ── New Launches ── */}
         {featuredProjects && featuredProjects.length > 0 && (
           <section className="py-20 bg-secondary">
             <div className="container mx-auto px-4">
-              <SectionHeader 
-                title="Exclusive New Launches" 
+              <SectionHeader
+                title="Exclusive New Launches"
                 subtitle="The most anticipated real estate developments in Bangladesh"
                 viewAllLink="/new-projects"
               />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {featuredProjects.map(project => (
+                {featuredProjects.map((project) => (
                   <ProjectCard key={project.id} project={project} />
                 ))}
               </div>
@@ -103,17 +117,17 @@ export default function Home() {
           </section>
         )}
 
-        {/* Top Companies */}
+        {/* ── Trusted Companies ── */}
         {topCompanies && topCompanies.length > 0 && (
           <section className="py-20 bg-background">
             <div className="container mx-auto px-4">
-              <SectionHeader 
-                title="Trusted Agencies" 
-                subtitle="Partner with the industry's most reputable real estate firms"
+              <SectionHeader
+                title="Trusted Companies"
+                subtitle="Partner with Bangladesh's most reputable and verified real estate firms"
                 viewAllLink="/companies"
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {topCompanies.map(company => (
+                {topCompanies.map((company) => (
                   <CompanyCard key={company.id} company={company} />
                 ))}
               </div>
@@ -121,17 +135,20 @@ export default function Home() {
           </section>
         )}
 
-        {/* Top Agents */}
+        {/* ── Trust Pillars ── */}
+        <TrustSection />
+
+        {/* ── Featured Agents ── */}
         {topAgents && topAgents.length > 0 && (
           <section className="py-20 bg-secondary">
             <div className="container mx-auto px-4">
-              <SectionHeader 
-                title="Expert Consultants" 
+              <SectionHeader
+                title="Featured Agents"
                 subtitle="Connect with highly-rated professionals for your property journey"
                 viewAllLink="/agents"
               />
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {topAgents.map(agent => (
+                {topAgents.map((agent) => (
                   <AgentCard key={agent.id} agent={agent} />
                 ))}
               </div>
@@ -139,17 +156,17 @@ export default function Home() {
           </section>
         )}
 
-        {/* Recent Listings */}
+        {/* ── Fresh Listings ── */}
         {recentProperties && recentProperties.length > 0 && (
           <section className="py-20 bg-background">
             <div className="container mx-auto px-4">
-              <SectionHeader 
-                title="Fresh on the Market" 
+              <SectionHeader
+                title="Fresh on the Market"
                 subtitle="The latest properties added to Nestora"
                 viewAllLink="/search"
               />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {recentProperties.map(property => (
+                {recentProperties.map((property) => (
                   <PropertyCard key={property.id} property={property} />
                 ))}
               </div>

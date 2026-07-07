@@ -150,7 +150,7 @@ export default function CompanyProfile() {
               <Tabs defaultValue="properties" className="w-full">
                 <TabsList className="bg-secondary mb-8 border border-border">
                   <TabsTrigger value="properties" className="data-[state=active]:bg-white data-[state=active]:shadow-sm">
-                    Properties ({properties?.length || 0})
+                    Properties ({properties?.total || 0})
                   </TabsTrigger>
                   <TabsTrigger value="agents" className="data-[state=active]:bg-white data-[state=active]:shadow-sm">
                     Agents ({agents?.length || 0})
@@ -158,7 +158,7 @@ export default function CompanyProfile() {
                 </TabsList>
                 
                 <TabsContent value="properties" className="mt-0 focus-visible:outline-none">
-                  <PropertyGrid properties={properties} isLoading={isLoadingProperties} />
+                  <PropertyGrid properties={properties?.data} isLoading={isLoadingProperties} />
                 </TabsContent>
                 
                 <TabsContent value="agents" className="mt-0 focus-visible:outline-none">
