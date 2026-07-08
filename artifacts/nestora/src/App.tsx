@@ -17,6 +17,13 @@ import AgentProfile from "@/pages/AgentProfile";
 import LocationLanding from "@/pages/LocationLanding";
 import SearchResults from "@/pages/Search";
 
+import PortalDashboard from "@/pages/portal/PortalDashboard";
+import PortalProperties from "@/pages/portal/PortalProperties";
+import PortalPropertyForm from "@/pages/portal/PortalPropertyForm";
+import PortalProfile from "@/pages/portal/PortalProfile";
+import PortalLeads from "@/pages/portal/PortalLeads";
+import PortalAgents from "@/pages/portal/PortalAgents";
+
 const queryClient = new QueryClient();
 
 function Router() {
@@ -34,6 +41,16 @@ function Router() {
       <Route path="/agents/:id" component={AgentProfile} />
       <Route path="/locations/:id" component={LocationLanding} />
       <Route path="/search" component={SearchResults} />
+
+      {/* Company Portal */}
+      <Route path="/portal" component={PortalDashboard} />
+      <Route path="/portal/properties" component={PortalProperties} />
+      <Route path="/portal/properties/new" component={PortalPropertyForm} />
+      <Route path="/portal/properties/:id/edit" component={PortalPropertyForm} />
+      <Route path="/portal/profile" component={PortalProfile} />
+      <Route path="/portal/leads" component={PortalLeads} />
+      <Route path="/portal/agents" component={PortalAgents} />
+
       <Route component={NotFound} />
     </Switch>
   );

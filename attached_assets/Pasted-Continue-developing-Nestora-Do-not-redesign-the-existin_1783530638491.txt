@@ -1,0 +1,211 @@
+Continue developing Nestora.
+
+Do not redesign the existing public website.
+
+Keep the current UI, branding, colors, typography, and architecture.
+
+This sprint focuses only on the Company Portal.
+
+========================================
+
+GOAL
+
+Allow verified real estate companies to manage their business from Nestora.
+
+========================================
+
+COMPANY DASHBOARD
+
+Create a professional dashboard.
+
+Dashboard Overview should display:
+
+• Total Properties
+
+• Active Listings
+
+• Sold Properties
+
+• Rental Listings
+
+• Total Property Views
+
+• Total Leads
+
+• Total Agents
+
+• Monthly Statistics
+
+Display charts for:
+
+Properties by Type
+
+Monthly Views
+
+Lead Growth
+
+========================================
+
+PROPERTY MANAGEMENT
+
+Create a complete property management system.
+
+Companies should be able to:
+
+Create Property
+
+Edit Property
+
+Delete Property
+
+Archive Property
+
+Mark Property as Sold
+
+Mark Property as Rented
+
+Duplicate Property
+
+Feature Property
+
+Each property form should support:
+
+Property Title
+
+Description
+
+Property Type
+
+Listing Type
+
+Price (BDT)
+
+Bedrooms
+
+Bathrooms
+
+Garage
+
+Area
+
+Floor
+
+Year Built
+
+Property Features
+
+Amenities
+
+Location
+
+Images
+
+Video URL
+
+Google Maps URL
+
+========================================
+
+IMAGE MANAGEMENT
+
+Allow multiple image uploads.
+
+Features:
+
+Drag & Drop
+
+Image Preview
+
+Reorder Images
+
+Delete Images
+
+Cover Image Selection
+
+========================================
+
+COMPANY PROFILE
+
+Editable Company Profile
+
+Company Logo
+
+Cover Photo
+
+Description
+
+License Number
+
+Office Address
+
+Phone
+
+Email
+
+Website
+
+Facebook
+
+LinkedIn
+
+Years in Business
+
+Verification Status
+
+========================================
+
+LEADS
+
+Companies should see inquiries from buyers.
+
+Lead Card should contain:
+
+Buyer Name
+
+Phone
+
+Email
+
+Property
+
+Date
+
+Status
+
+Message
+
+========================================
+
+UI
+
+Dashboard must feel modern.
+
+Inspired by:
+
+Stripe Dashboard
+
+Linear
+
+Vercel
+
+Notion
+
+Use cards
+
+Charts
+
+Tables
+
+Elegant spacing
+
+Responsive layout
+
+========================================
+
+Do not implement payments.
+
+Do not implement messaging.
+
+Do not implement authentication logic beyond placeholders if required.
+
+Focus on production-quality UI and reusable architecture.
