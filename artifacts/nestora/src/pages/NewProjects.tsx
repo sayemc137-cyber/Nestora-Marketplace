@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { PageMeta } from "@/components/seo/PageMeta";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -17,6 +18,11 @@ export default function NewProjects() {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background pb-16 md:pb-0">
+      <PageMeta
+        title="New Property Projects in Bangladesh"
+        description="Explore new real estate projects — off-plan, under construction, and ready to move. Discover pre-launch deals and exclusive projects by top developers."
+        url="/new-projects"
+      />
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-12">

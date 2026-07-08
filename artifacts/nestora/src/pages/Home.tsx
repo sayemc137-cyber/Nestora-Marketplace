@@ -2,6 +2,7 @@ import { useGetFeaturedProperties, useGetFeaturedProjects, useGetTopCompanies, u
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { PageMeta } from "@/components/seo/PageMeta";
 import { SearchBar } from "@/components/ui/SearchBar";
 import { StatsBadge } from "@/components/ui/StatsBadge";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -29,6 +30,11 @@ export default function Home() {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background pb-16 md:pb-0">
+      <PageMeta
+        title="Nestora"
+        description="Bangladesh's premier luxury real estate marketplace. Discover premium properties for sale and rent in Gulshan, Banani, Baridhara, Dhanmondi and across Dhaka."
+        url="/"
+      />
       <Navbar />
 
       {/* ── Hero ── */}

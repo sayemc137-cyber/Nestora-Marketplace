@@ -1,0 +1,279 @@
+Continue developing Nestora.
+
+Do NOT redesign the existing UI.
+
+Do NOT modify the existing architecture.
+
+Maintain the current design system, color palette, typography, spacing, and responsiveness.
+
+The goal of this sprint is to make Nestora feel like a professional real estate marketplace.
+
+========================================
+
+PROPERTY DETAILS PAGE
+
+Upgrade the property details page.
+
+Include:
+
+• Large image gallery with thumbnails
+
+• Full property description
+
+• Property overview
+
+• Property ID
+
+• Property type
+
+• Listing type
+
+• Price
+
+• Bedrooms
+
+• Bathrooms
+
+• Garage
+
+• Area (sqft)
+
+• Year built
+
+• Floor number
+
+• Furnished / Semi-furnished / Unfurnished
+
+• Property features
+
+• Amenities
+
+• Nearby schools
+
+• Nearby hospitals
+
+• Nearby mosques
+
+• Nearby shopping malls
+
+• Google Maps placeholder
+
+• Mortgage calculator placeholder
+
+• Similar properties
+
+• Share property
+
+• Save property
+
+• Print property
+
+========================================
+
+PROPERTY CARD IMPROVEMENTS
+
+Improve every property card.
+
+Add:
+
+Verified badge
+
+Premium badge
+
+Company logo
+
+Company name
+
+Posted date
+
+Property code
+
+Quick View
+
+Share
+
+Save
+
+Compare
+
+Elegant hover animation
+
+Image loading skeleton
+
+========================================
+
+FEATURED COMPANIES
+
+Create a new homepage section.
+
+Title:
+
+Trusted Real Estate Companies
+
+Each company card should contain:
+
+Logo
+
+Company Name
+
+Verified Badge
+
+Years in Business
+
+Total Listings
+
+Completed Deals
+
+Company Rating
+
+Short Description
+
+View Company button
+
+Use premium card layouts.
+
+========================================
+
+FEATURED AGENTS
+
+Create another homepage section.
+
+Each agent card should include:
+
+Professional Photo
+
+Name
+
+Designation
+
+Company
+
+Rating
+
+Years of Experience
+
+Completed Deals
+
+Languages
+
+Specializations
+
+View Profile
+
+========================================
+
+POPULAR AREAS
+
+Create a beautiful section showing popular areas in Bangladesh.
+
+Include:
+
+Gulshan
+
+Banani
+
+Baridhara
+
+Uttara
+
+Dhanmondi
+
+Bashundhara
+
+Mirpur
+
+Purbachal
+
+Each area card should display:
+
+Hero Image
+
+Property Count
+
+Average Price
+
+Starting Price
+
+Luxury Hover Effect
+
+========================================
+
+TRUST SECTION
+
+Create a premium trust section.
+
+Display:
+
+Verified Properties
+
+Verified Companies
+
+Professional Agents
+
+Secure Transactions
+
+Transparent Pricing
+
+Expert Support
+
+========================================
+
+MICRO ANIMATIONS
+
+Improve UX using subtle animations.
+
+Use:
+
+Smooth fade
+
+Slide
+
+Scale
+
+Hover
+
+Loading skeletons
+
+Page transitions
+
+Do NOT overuse animations.
+
+========================================
+
+SEO
+
+Improve SEO.
+
+Generate proper meta titles
+
+Descriptions
+
+Open Graph
+
+Structured data
+
+Canonical URLs
+
+========================================
+
+ACCESSIBILITY
+
+Improve accessibility.
+
+Keyboard navigation
+
+ARIA labels
+
+Image alt text
+
+Visible focus states
+
+========================================
+
+Do not build authentication.
+
+Do not build dashboards.
+
+Do not build payments.
+
+Only focus on making the public marketplace production-ready.

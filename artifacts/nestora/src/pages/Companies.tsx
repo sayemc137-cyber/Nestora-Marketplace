@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { CompanyCard } from "@/components/companies/CompanyCard";
+import { PageMeta } from "@/components/seo/PageMeta";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -20,6 +21,11 @@ export default function Companies() {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background pb-16 md:pb-0">
+      <PageMeta
+        title="Real Estate Companies in Bangladesh"
+        description="Browse verified real estate companies and agencies in Dhaka. Partner with trusted professionals for buying, selling, and renting property."
+        url="/companies"
+      />
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-12">

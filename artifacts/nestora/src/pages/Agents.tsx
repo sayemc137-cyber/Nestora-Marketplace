@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { AgentCard } from "@/components/agents/AgentCard";
+import { PageMeta } from "@/components/seo/PageMeta";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -20,6 +21,11 @@ export default function Agents() {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background pb-16 md:pb-0">
+      <PageMeta
+        title="Real Estate Agents in Bangladesh"
+        description="Connect with verified, highly-rated real estate agents across Bangladesh. Find specialists in residential, commercial, and luxury properties."
+        url="/agents"
+      />
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-12">

@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { PropertyGrid } from "@/components/properties/PropertyGrid";
 import { PropertyFilters } from "@/components/properties/PropertyFilters";
+import { PageMeta } from "@/components/seo/PageMeta";
 import { LayoutGrid, List } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -20,6 +21,11 @@ export default function Rent() {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background pb-16 md:pb-0">
+      <PageMeta
+        title="Properties for Rent in Bangladesh"
+        description="Find luxury rental apartments, furnished flats and commercial spaces across Dhaka's most sought-after neighbourhoods."
+        url="/rent"
+      />
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-12">
