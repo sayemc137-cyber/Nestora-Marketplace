@@ -13,6 +13,7 @@ import {
   DeletePropertyParams,
   GetSimilarPropertiesParams,
 } from "@workspace/api-zod";
+import { requireAuth } from "../middlewares/auth";
 
 const router: IRouter = Router();
 
@@ -169,14 +170,38 @@ router.get("/properties", async (req, res): Promise<void> => {
   });
 });
 
-router.post("/properties", async (req, res): Promise<void> => {
+router.post("/properties", requireAuth, async (req, res): Promise<void> => {
   const parsed = CreatePropertyBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
     return;
   }
 
-  const [property] = await db.insert(propertiesTable).values(parsed.data).returning();
+  const priceUnit =
+    parsed.data.priceUnit === "total" ||
+    parsed.data.priceUnit === "per_sqft" ||
+    parsed.data.priceUnit === "per_month"
+      ? parsed.data.priceUnit
+      : null;
+  const areaUnit =
+    parsed.data.areaUnit === "sqft" ||
+    parsed.data.areaUnit === "sqm" ||
+    parsed.data.areaUnit === "katha" ||
+    parsed.data.areaUnit === "bigha"
+      ? parsed.data.areaUnit
+      : null;
+  const furnished =
+    parsed.data.furnished === "furnished" ||
+    parsed.data.furnished === "semi_furnished" ||
+    parsed.data.furnished === "unfurnished"
+      ? parsed.data.furnished
+      : null;
+  const [property] = await db.insert(propertiesTable).values({
+    ...parsed.data,
+    priceUnit,
+    areaUnit,
+    furnished,
+  }).returning();
   res.status(201).json(await buildFullProperty(property));
 });
 
@@ -231,7 +256,7 @@ router.get("/properties/:id", async (req, res): Promise<void> => {
   res.json(await buildFullProperty(property));
 });
 
-router.patch("/properties/:id", async (req, res): Promise<void> => {
+router.patch("/properties/:id", requireAuth, async (req, res): Promise<void> => {
   const params = UpdatePropertyParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
@@ -244,7 +269,13 @@ router.patch("/properties/:id", async (req, res): Promise<void> => {
     return;
   }
 
-  const [property] = await db.update(propertiesTable).set(parsed.data).where(eq(propertiesTable.id, params.data.id)).returning();
+  const [property] = await db.update(propertiesTable).set({
+    ...parsed.data,
+    title: parsed.data.title ?? undefined,
+    price: parsed.data.price ?? undefined,
+    status: parsed.data.status ?? undefined,
+    featured: parsed.data.featured ?? undefined,
+  }).where(eq(propertiesTable.id, params.data.id)).returning();
   if (!property) {
     res.status(404).json({ error: "Property not found" });
     return;
@@ -253,7 +284,7 @@ router.patch("/properties/:id", async (req, res): Promise<void> => {
   res.json(await buildFullProperty(property));
 });
 
-router.delete("/properties/:id", async (req, res): Promise<void> => {
+router.delete("/properties/:id", requireAuth, async (req, res): Promise<void> => {
   const params = DeletePropertyParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });

@@ -1,0 +1,161 @@
+Continue working directly on the EXISTING Nestora Marketplace project.
+
+IMPORTANT:
+Do NOT create a new project.
+Do NOT rewrite the existing application.
+Do NOT only give me a plan.
+DO NOT stop to ask me what to build next.
+
+Inspect the existing code and immediately improve the current Nestora website.
+
+Nestora is a Bangladesh-first real estate marketplace.
+
+CURRENT PRIORITIES:
+
+1. Keep the existing premium navy + gold visual identity.
+2. Make the website fully responsive for mobile, tablet and desktop.
+3. Make all existing navigation links actually work:
+   - Buy
+   - Rent
+   - New Projects
+   - Companies
+   - Agents
+   - Search
+   - Sign In
+
+4. Improve the property marketplace:
+   - Property listing grid
+   - Search
+   - Buy/Rent filtering
+   - Location filtering
+   - Price filtering
+   - Bedroom/bathroom filtering
+   - Property type filtering
+   - Sorting
+   - Property details page
+   - Featured properties
+
+5. Make Bangladesh the actual target market.
+Use BDT (৳), not USD.
+Use realistic Bangladesh locations such as:
+Dhaka, Chattogram, Sylhet, Khulna, Rajshahi,
+Gulshan, Banani, Baridhara, Dhanmondi, Uttara,
+Bashundhara, Mirpur, Mohammadpur, Purbachal, etc.
+
+6. Improve property cards:
+   - Better image proportions
+   - Clear price
+   - Sale/Rent badge
+   - Verified badge
+   - Location
+   - Bedrooms
+   - Bathrooms
+   - Area
+   - Agent/company information
+   - View Details button
+
+7. Build/finish property detail pages with:
+   - Image gallery
+   - Property information
+   - Description
+   - Amenities
+   - Location
+   - Agent/company information
+   - Contact Agent button
+   - Call button
+   - WhatsApp button
+   - Schedule Visit button
+   - Similar properties
+
+8. Build public pages for:
+   - Companies
+   - Agents
+   - New Projects
+
+9. Add authentication architecture:
+   - Buyer/Renter
+   - Agent
+   - Company
+   - Admin
+
+10. Create dashboards where practical:
+   - Buyer dashboard
+   - Agent dashboard
+   - Company dashboard
+   - Admin dashboard
+
+11. Backend:
+   Inspect the existing backend/database first.
+   Reuse it instead of replacing it.
+
+   Make sure the database supports:
+   - users
+   - properties
+   - agents
+   - companies
+   - developers
+   - projects
+   - locations
+   - favorites
+   - inquiries
+   - appointments
+
+12. Add proper API/database integration for the existing UI.
+Do not use fake frontend-only state when a real backend implementation already exists.
+
+13. Add role-based authorization.
+Users must only access the data/actions allowed for their role.
+
+14. Prepare payment architecture for Bangladesh:
+   - bKash
+   - Nagad
+   - Rocket
+   - SSLCommerz
+
+Do NOT process real payments without credentials.
+Create safe integration placeholders/configuration only.
+
+15. Add English/Bangla language switching:
+   EN | বাংলা
+
+16. Add SEO:
+   - page titles
+   - descriptions
+   - Open Graph
+   - sitemap
+   - robots.txt
+   - structured data for properties
+
+17. Improve performance:
+   - optimized images
+   - lazy loading
+   - efficient API/database queries
+   - mobile performance
+
+18. Security:
+   - validate API input
+   - protect admin routes
+   - protect agent/company data
+   - never expose secrets
+   - use environment variables
+
+19. Do not invent fake real-world verification, licenses, completed deals, reviews, or certifications.
+Demo data must be clearly treated as demo data.
+
+20. MOST IMPORTANT:
+Work on the actual code NOW.
+
+Do this in this order:
+
+A. Inspect the existing project.
+B. Fix any current errors.
+C. Improve the existing marketplace.
+D. Connect existing frontend features to the backend/database.
+E. Add missing pages and functionality.
+F. Test everything.
+G. Fix any errors you find.
+H. Continue automatically with the next highest-priority feature.
+
+Do not just tell me what you would build.
+
+BUILD IT.

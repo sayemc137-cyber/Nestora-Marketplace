@@ -1,10 +1,12 @@
 import { Link, useLocation } from "wouter";
+import { useAuth } from "@clerk/react";
 import { Search, Menu, User, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 export function Navbar() {
   const [location] = useLocation();
+  const { isSignedIn } = useAuth();
 
   const navLinks = [
     { href: "/buy", label: "Buy" },
@@ -49,9 +51,11 @@ export function Navbar() {
             <Search className="w-5 h-5" />
           </Link>
           
-          <Button variant="outline" className="hidden sm:flex border-accent text-accent hover:bg-accent hover:text-primary transition-colors" data-testid="button-login">
+          <Button asChild variant="outline" className="hidden sm:flex border-accent text-accent hover:bg-accent hover:text-primary transition-colors" data-testid="button-login">
+            <Link href={isSignedIn ? "/portal" : "/sign-in"}>
             <User className="w-4 h-4 mr-2" />
-            Sign In
+            {isSignedIn ? "Portal" : "Sign In"}
+            </Link>
           </Button>
 
           <Sheet>
@@ -72,8 +76,10 @@ export function Navbar() {
                   </Link>
                 ))}
                 <div className="h-px bg-white/10 w-full my-4" />
-                <Button className="w-full bg-accent text-primary hover:bg-accent/90">
-                  Sign In
+                <Button asChild className="w-full bg-accent text-primary hover:bg-accent/90">
+                  <Link href={isSignedIn ? "/portal" : "/sign-in"}>
+                    {isSignedIn ? "Open Portal" : "Sign In"}
+                  </Link>
                 </Button>
               </div>
             </SheetContent>
