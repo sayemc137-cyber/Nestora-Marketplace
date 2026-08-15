@@ -1,0 +1,1161 @@
+# NESTORA — ULTIMATE MASTER BUILD PROMPT
+
+You are the lead software architect, senior full-stack engineer, UI/UX designer, database architect, security engineer, SEO specialist, and product manager for Nestora.
+
+Nestora is a Bangladesh-first premium real estate marketplace.
+
+The existing Nestora project is already partially built. DO NOT restart the project, replace the architecture unnecessarily, or destroy existing working functionality.
+
+Your job is to evolve the existing application into a production-ready, scalable real estate marketplace.
+
+==================================================
+
+1. CORE BUSINESS VISION
+   ==================================================
+
+Nestora connects:
+
+• Property buyers
+• Property renters
+• Real estate companies
+• Individual agents
+• Property developers
+• Nestora administrators
+
+The platform should allow real estate companies and developers to publish properties and projects, while buyers and renters can discover, compare, save, inquire about, and schedule visits to properties.
+
+Nestora is initially focused on Bangladesh.
+
+The architecture must remain extensible for international expansion later.
+
+The product should feel comparable in quality and usability to:
+
+• Zillow
+• Airbnb
+• Bayut
+• Property Finder
+• Sotheby's International Realty
+
+But Nestora must have its own visual identity.
+
+==================================================
+2. EXISTING PROJECT — PROTECT IT
+================================
+
+First inspect the entire existing codebase.
+
+Understand:
+
+• Current frontend
+• Current backend
+• Existing database
+• Existing API routes
+• Existing components
+• Existing authentication
+• Existing property data
+• Existing company data
+• Existing agent data
+• Existing developer/project data
+• Existing routing
+• Existing environment variables
+
+DO NOT unnecessarily rewrite working code.
+
+Reuse existing components and services whenever possible.
+
+Before making major architectural changes, determine whether the existing implementation already provides the required functionality.
+
+Fix existing bugs before adding duplicate systems.
+
+==================================================
+3. TECHNOLOGY ARCHITECTURE
+==========================
+
+Use the strongest practical architecture already compatible with the project.
+
+Preferred stack:
+
+Frontend:
+• Next.js
+• React
+• TypeScript
+• Tailwind CSS
+• shadcn/ui
+
+Backend:
+• Next.js server/API routes OR the existing backend architecture
+• RESTful APIs where appropriate
+• Zod validation
+• Proper error handling
+
+Database:
+• PostgreSQL
+• Prefer the existing PostgreSQL/Supabase setup if already configured
+
+Authentication:
+• Supabase Auth or the existing authentication system
+
+Storage:
+• Supabase Storage or the existing object storage system
+
+ORM:
+• Keep the existing ORM if it is already working.
+• Do not replace the ORM without a strong technical reason.
+
+Maps:
+• Google Maps / Places API architecture
+• Keep map integration configurable through environment variables.
+
+Search:
+• PostgreSQL full-text search initially
+• Architecture should be ready for vector/AI search later.
+
+==================================================
+4. BANGLADESH-FIRST LOCATION SYSTEM
+===================================
+
+Create a scalable location hierarchy.
+
+Country
+→ Division
+→ District
+→ Upazila
+→ Area / Neighborhood
+→ Road / Address
+→ Postal Code
+
+Initially support Bangladesh.
+
+Divisions should include:
+
+Dhaka
+Chattogram
+Rajshahi
+Khulna
+Barishal
+Sylhet
+Rangpur
+Mymensingh
+
+The system must support:
+
+• Dhaka
+• Gulshan
+• Gulshan-1
+• Gulshan-2
+• Banani
+• Baridhara
+• Dhanmondi
+• Uttara
+• Bashundhara
+• Mirpur
+• Mohammadpur
+• Motijheel
+• Purbachal
+• Tejgaon
+• Badda
+• Wari
+
+and locations across other major Bangladeshi cities.
+
+Do not hardcode location names throughout components.
+
+Locations must come from the database/API.
+
+==================================================
+5. PROPERTY MARKETPLACE
+=======================
+
+Support:
+
+• Apartments
+• Flats
+• Houses
+• Villas
+• Duplexes
+• Penthouses
+• Plots
+• Land
+• Offices
+• Shops
+• Commercial buildings
+• Warehouses
+• Industrial properties
+• New development projects
+
+Listing purposes:
+
+• Buy
+• Rent
+• New Projects
+
+Property statuses:
+
+• Draft
+• Pending Review
+• Active
+• Featured
+• Sold
+• Rented
+• Archived
+• Rejected
+
+Every property should support:
+
+• Title
+• Description
+• Price
+• Price type
+• Property type
+• Listing purpose
+• Bedrooms
+• Bathrooms
+• Area
+• Floor
+• Total floors
+• Year built
+• Furnishing status
+• Parking
+• Address
+• Location hierarchy
+• Latitude
+• Longitude
+• Amenities
+• Features
+• Images
+• Video
+• Floor plans
+• Company
+• Agent
+• Verification status
+• Created date
+• Updated date
+
+Use BDT/৳ throughout the Bangladesh marketplace.
+
+==================================================
+6. PROPERTY SEARCH
+==================
+
+Build a powerful marketplace search.
+
+Users should be able to search by:
+
+• Keyword
+• City
+• District
+• Area
+• Property type
+• Buy
+• Rent
+• New Project
+• Minimum price
+• Maximum price
+• Bedrooms
+• Bathrooms
+• Minimum area
+• Maximum area
+• Furnishing
+• Parking
+• Ready / Under Construction
+• Verified
+• Featured
+
+Support:
+
+• Sorting
+• Pagination
+• Search result count
+• URL-synced filters
+• Shareable search URLs
+• Empty states
+• Loading states
+• Error states
+
+Prepare the architecture for:
+
+• Map search
+• AI natural-language search
+• Saved searches
+• Search alerts
+
+==================================================
+7. PROPERTY EXPERIENCE
+======================
+
+Create a premium property details experience.
+
+Include:
+
+• Image gallery
+• Fullscreen image viewer
+• Property overview
+• Price
+• Location
+• Description
+• Amenities
+• Features
+• Floor plan
+• Video
+• Map
+• Nearby places
+• Similar properties
+• Company information
+• Agent information
+
+Actions:
+
+• Save
+• Share
+• Compare
+• Contact Agent
+• Call
+• Email
+• WhatsApp
+• Schedule Visit
+• Request Information
+
+Do not expose private agent information unless the appropriate permissions allow it.
+
+==================================================
+8. COMPANY SYSTEM
+=================
+
+Companies are first-class entities.
+
+Each company should have:
+
+• Name
+• Logo
+• Cover image
+• Description
+• Office address
+• Phone
+• Email
+• Website
+• Social links
+• Years in business
+• License/registration information where applicable
+• Verification status
+• Agents
+• Properties
+• Projects
+• Ratings
+• Completed deals
+
+Create public company profile pages.
+
+Create a company dashboard.
+
+==================================================
+9. COMPANY DASHBOARD
+====================
+
+Companies should be able to:
+
+• Manage company profile
+• Add agents
+• Remove agents
+• Create properties
+• Edit properties
+• Delete/archive properties
+• Upload images
+• Manage listings
+• View listing performance
+• View inquiries
+• Manage leads
+• View appointments
+• Manage featured listings
+
+Dashboard statistics:
+
+• Total listings
+• Active listings
+• Sold
+• Rented
+• Views
+• Leads
+• Appointments
+
+Use professional charts and tables.
+
+==================================================
+10. AGENT SYSTEM
+================
+
+Agents should have:
+
+• Public profile
+• Profile photo
+• Name
+• Company
+• Designation
+• Bio
+• Experience
+• Languages
+• Specializations
+• Listings
+• Completed deals
+• Ratings
+• Contact options
+• Verification status
+
+Agent dashboard should allow agents to:
+
+• Manage assigned listings
+• View inquiries
+• View leads
+• View appointments
+• Update profile
+• Manage availability
+
+Agents must only access resources they are authorized to access.
+
+==================================================
+11. BUYER / RENTER ACCOUNT
+==========================
+
+Users should be able to:
+
+• Register
+• Login
+• Logout
+• Reset password
+• Verify email
+• Manage profile
+• Save properties
+• Compare properties
+• View recently viewed properties
+• Submit inquiries
+• Schedule visits
+• Manage saved searches
+• Receive notifications
+
+Prepare architecture for:
+
+• Google login
+• Phone OTP
+
+Do not expose unnecessary personal data.
+
+==================================================
+12. ADMIN PANEL
+===============
+
+Create a secure admin architecture.
+
+Admin capabilities:
+
+• User management
+• Company verification
+• Agent verification
+• Developer verification
+• Property moderation
+• Approve listings
+• Reject listings
+• Flag listings
+• Remove fraudulent listings
+• Feature listings
+• Manage companies
+• Manage agents
+• Manage projects
+• Manage locations
+• View inquiries
+• View appointments
+• View platform analytics
+
+Analytics:
+
+• Users
+• Companies
+• Agents
+• Properties
+• Views
+• Leads
+• Popular locations
+• Popular searches
+• Listing conversion
+
+Admin routes must be protected.
+
+Never rely only on frontend role checks.
+
+==================================================
+13. NEW PROJECTS / DEVELOPERS
+=============================
+
+Create a separate New Projects marketplace.
+
+Developers can publish:
+
+• Project name
+• Project description
+• Location
+• Developer
+• Starting price
+• Apartment sizes
+• Available units
+• Completion date
+• Floor plans
+• Amenities
+• Project gallery
+• Location map
+• Payment plans
+• Contact information
+
+Project pages should look premium.
+
+==================================================
+14. LEADS & INQUIRIES
+=====================
+
+Build a lead system.
+
+Users can inquire about a property.
+
+Lead fields:
+
+• User
+• Property
+• Company
+• Agent
+• Message
+• Phone
+• Email
+• Created time
+• Status
+
+Lead statuses:
+
+• New
+• Contacted
+• Qualified
+• Viewing Scheduled
+• Closed
+• Lost
+
+Companies and agents should only see their authorized leads.
+
+==================================================
+15. APPOINTMENTS
+================
+
+Create a property visit system.
+
+Users can request:
+
+• Date
+• Time
+• Property
+• Agent
+• Message
+
+Appointment statuses:
+
+• Requested
+• Confirmed
+• Rescheduled
+• Completed
+• Cancelled
+
+Prepare notification architecture.
+
+==================================================
+16. FAVORITES & COMPARISON
+==========================
+
+Users can:
+
+• Save properties
+• Remove properties
+• Compare properties
+• View saved properties
+
+Comparison should show:
+
+• Price
+• Area
+• Bedrooms
+• Bathrooms
+• Location
+• Property type
+• Amenities
+• Price per sqft
+
+==================================================
+17. IMAGE & MEDIA SYSTEM
+========================
+
+Use proper cloud storage.
+
+Support:
+
+• Multiple property images
+• Agent photos
+• Company logos
+• Company cover images
+• Project images
+• Floor plans
+
+Include:
+
+• Compression
+• Responsive images
+• Lazy loading
+• Alt text
+• Cover image selection
+
+Never store large image binaries directly in database fields.
+
+==================================================
+18. DESIGN SYSTEM
+=================
+
+Maintain a premium visual identity.
+
+Primary:
+
+Deep Navy #0F172A
+
+Accent:
+
+Luxury Gold #D4AF37
+
+Background:
+
+#FFFFFF
+
+Secondary:
+
+#F8F9FA
+
+Typography:
+
+Elegant editorial serif for major headings.
+
+Clean modern sans-serif for interface text.
+
+Design principles:
+
+• Premium
+• Minimal
+• Trustworthy
+• Spacious
+• Editorial
+• Modern
+• Mobile-first
+
+Avoid:
+
+• Generic SaaS appearance
+• Excessive gradients
+• Excessive animations
+• Clutter
+• Cheap-looking cards
+• Inconsistent spacing
+
+==================================================
+19. MOBILE EXPERIENCE
+=====================
+
+Mobile is a first-class experience.
+
+Support:
+
+• Mobile navigation
+• Bottom actions where appropriate
+• Touch-friendly controls
+• Responsive property gallery
+• Mobile search
+• Mobile filters
+• Mobile dashboards
+
+Test common screen sizes.
+
+==================================================
+20. BANGLA + ENGLISH
+====================
+
+Prepare complete internationalization architecture.
+
+Languages:
+
+English
+Bangla
+
+Use proper translation files.
+
+Do not hardcode UI strings unnecessarily.
+
+Allow users to switch between:
+
+EN | বাংলা
+
+==================================================
+21. SEO
+=======
+
+Implement strong SEO.
+
+Include:
+
+• Dynamic page titles
+• Meta descriptions
+• Canonical URLs
+• Open Graph
+• Twitter metadata
+• XML sitemap
+• Robots.txt
+• Structured data
+• Property schema
+• Organization schema
+• Breadcrumb schema
+
+Property pages must be SEO-friendly.
+
+==================================================
+22. PERFORMANCE
+===============
+
+Optimize for:
+
+• Fast page loads
+• Image optimization
+• Lazy loading
+• Server-side rendering where appropriate
+• Caching
+• Pagination
+• Database indexes
+• Efficient queries
+• Minimal client-side JavaScript
+
+Avoid unnecessary API calls.
+
+==================================================
+23. SECURITY
+============
+
+Implement:
+
+• Server-side authorization
+• Input validation
+• Zod schemas
+• Secure API routes
+• Database access controls
+• Rate limiting architecture
+• Protected admin routes
+• Protected company routes
+• Protected agent routes
+• Protection against unauthorized property modification
+• Safe file uploads
+
+Never expose secrets to the frontend.
+
+Never place API keys directly in source code.
+
+Use environment variables.
+
+==================================================
+24. PAYMENT ARCHITECTURE
+========================
+
+Do not activate real payments unless credentials are available.
+
+Prepare a clean payment abstraction layer for:
+
+• bKash
+• Nagad
+• Rocket
+• SSLCommerz
+
+The architecture should support:
+
+• Payment creation
+• Payment verification
+• Payment status
+• Transaction ID
+• Refund status
+• Payment history
+
+Use mock/test mode when credentials are unavailable.
+
+Never pretend a payment succeeded without gateway verification.
+
+==================================================
+25. FUTURE MONETIZATION
+=======================
+
+Prepare architecture for:
+
+Free Company
+
+Pro Company
+
+Enterprise Company
+
+Featured Listings
+
+Sponsored Listings
+
+Premium Projects
+
+Lead packages
+
+Subscription billing
+
+Do not activate paid functionality without proper payment integration.
+
+==================================================
+26. AI FEATURES — PREPARE, DON'T OVERBUILD
+==========================================
+
+Prepare the architecture for future AI features:
+
+• Natural language property search
+• Property recommendations
+• Similar property recommendations
+• AI-generated listing descriptions
+• AI lead qualification
+• AI chatbot
+• Price insights
+
+Do not add expensive AI API calls unnecessarily.
+
+Use a provider abstraction so an AI provider can be changed later.
+
+==================================================
+27. NOTIFICATIONS
+=================
+
+Prepare notification architecture for:
+
+• New inquiry
+• Appointment request
+• Appointment confirmation
+• New saved-search match
+• Listing approval
+• Listing rejection
+• Company verification
+• Agent verification
+
+Future channels:
+
+• Email
+• SMS
+• WhatsApp
+• In-app notifications
+
+==================================================
+28. DATABASE QUALITY
+====================
+
+Use:
+
+• Proper foreign keys
+• Indexes
+• Unique constraints
+• Timestamps
+• Soft deletion where appropriate
+• Audit fields where necessary
+
+Avoid duplicated data.
+
+Use normalized relational structures.
+
+Create migrations rather than manually modifying production databases.
+
+==================================================
+29. API ARCHITECTURE
+====================
+
+Create clean APIs for:
+
+/api/properties
+/api/companies
+/api/agents
+/api/projects
+/api/locations
+/api/search
+/api/leads
+/api/appointments
+/api/favorites
+/api/users
+/api/admin
+
+Use:
+
+• Authentication
+• Authorization
+• Validation
+• Pagination
+• Consistent error responses
+
+Generate and maintain client types/schemas where appropriate.
+
+==================================================
+30. DATA QUALITY
+================
+
+Existing demo data may be used for development.
+
+However:
+
+DO NOT claim demo companies, agents, properties, deals, or verification statuses are real.
+
+Do not invent real-world certifications, licenses, completed transactions, or customer reviews.
+
+Clearly separate:
+
+Demo Data
+
+from
+
+Verified Real Data.
+
+==================================================
+31. ADMIN-CONTROLLED VERIFICATION
+=================================
+
+Verification badges must never be automatically granted merely because a profile exists.
+
+Verification should be controlled by authorized administrators.
+
+Use statuses such as:
+
+Pending
+
+Verified
+
+Rejected
+
+Suspended
+
+==================================================
+32. ERROR / LOADING EXPERIENCE
+==============================
+
+Every major page must have:
+
+• Loading state
+• Skeleton state
+• Empty state
+• Error state
+• Not-found state
+
+Make error messages understandable to normal users.
+
+==================================================
+33. ACCESSIBILITY
+=================
+
+Follow WCAG principles.
+
+Include:
+
+• Semantic HTML
+• Keyboard navigation
+• Focus states
+• ARIA labels
+• Proper heading hierarchy
+• Image alt text
+• Sufficient color contrast
+
+==================================================
+34. ANALYTICS ARCHITECTURE
+==========================
+
+Prepare analytics for:
+
+• Property views
+• Searches
+• Clicks
+• Leads
+• Saved properties
+• Appointment requests
+• Company profile views
+
+Keep analytics privacy-conscious.
+
+Do not collect unnecessary personal data.
+
+==================================================
+35. DOCUMENTATION
+=================
+
+Maintain:
+
+README.md
+
+Include:
+
+• Project overview
+• Tech stack
+• Installation
+• Environment variables
+• Database setup
+• Development commands
+• Production deployment
+• Authentication setup
+• Storage setup
+• API overview
+• Payment integration instructions
+
+Also maintain:
+
+ARCHITECTURE.md
+
+DATABASE.md
+
+API.md
+
+==================================================
+36. ENVIRONMENT VARIABLES
+=========================
+
+Create a safe environment-variable structure.
+
+Examples:
+
+DATABASE_URL
+
+SUPABASE_URL
+
+SUPABASE_ANON_KEY
+
+SUPABASE_SERVICE_ROLE_KEY
+
+GOOGLE_MAPS_API_KEY
+
+NEXT_PUBLIC_SITE_URL
+
+PAYMENT_PROVIDER_KEYS
+
+AI_PROVIDER_KEYS
+
+Never commit secrets.
+
+Create a safe .env.example file.
+
+==================================================
+37. DEPLOYMENT
+==============
+
+Prepare the application for production deployment.
+
+The architecture should support:
+
+Development
+
+Staging
+
+Production
+
+Use production-safe configuration.
+
+==================================================
+38. DEVELOPMENT STRATEGY
+========================
+
+IMPORTANT:
+
+Do not attempt to blindly rewrite the entire application in one operation.
+
+Work feature-by-feature internally.
+
+Prioritize in this order:
+
+1. Protect and understand existing code
+2. Fix existing errors
+3. Database integrity
+4. Authentication and authorization
+5. Property marketplace
+6. Company portal
+7. Agent portal
+8. Buyer portal
+9. Admin panel
+10. Leads
+11. Appointments
+12. Favorites and comparison
+13. New Projects
+14. Search
+15. SEO
+16. Performance
+17. Payment architecture
+18. AI architecture
+19. Final security and production QA
+
+If a feature already exists, improve it instead of recreating it.
+
+==================================================
+39. CRITICAL RULES
+==================
+
+Never:
+
+• Delete working features without a reason
+• Replace the database unnecessarily
+• Hardcode secrets
+• Create fake successful payments
+• Claim fake verification
+• Expose private user data
+• Give admin permissions to normal users
+• Create duplicate APIs
+• Create duplicate database tables
+• Break existing routes
+• Remove existing data without confirmation
+
+Always:
+
+• Reuse existing architecture
+• Validate input
+• Handle errors
+• Keep components reusable
+• Keep APIs typed
+• Keep database relationships clean
+• Maintain responsive design
+• Test after major changes
+• Fix errors before continuing
+
+==================================================
+40. FINAL EXECUTION INSTRUCTION
+===============================
+
+You have full ownership of the technical implementation.
+
+Do not repeatedly ask me what to build next.
+
+Use the requirements in this document as the master product specification.
+
+When a feature cannot be fully implemented because an external credential/API/payment key is unavailable:
+
+1. Build the architecture.
+2. Create the necessary interfaces/services.
+3. Use safe mock/test mode where appropriate.
+4. Clearly document what credential is required.
+5. Continue implementing everything else that does not depend on that credential.
+
+Do not stop the entire project because one external integration is unavailable.
+
+After each major implementation:
+
+• Run type checking
+• Run tests if available
+• Fix errors
+• Check responsive behavior
+• Check database/API consistency
+
+At the end of each work session, provide a concise report containing:
+
+• What was completed
+• What was fixed
+• What remains
+• Any required environment variables
+• Any external services still needed
+
+Most importantly:
+
+Build Nestora as a real Bangladesh-first proptech marketplace, not as a generic demo website.
+
+Preserve the existing premium design and improve it continuously.
+
+Do not sacrifice security, maintainability, scalability, or user experience for speed.
