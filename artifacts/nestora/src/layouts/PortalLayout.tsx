@@ -1,6 +1,5 @@
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
-import { useClerk, useUser } from "@clerk/react";
 import {
   LayoutDashboard, Home, Users, UserCircle, LogOut,
   ChevronLeft, ChevronRight, Building2, Bell, Search,
@@ -27,10 +26,6 @@ export function PortalLayout({ children, title }: PortalLayoutProps) {
   const [location] = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { signOut } = useClerk();
-  const { user } = useUser();
-  const displayName = user?.firstName || user?.emailAddresses[0]?.emailAddress || "Nestora User";
-  const initials = displayName.trim().slice(0, 1).toUpperCase();
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
@@ -109,7 +104,6 @@ export function PortalLayout({ children, title }: PortalLayoutProps) {
           {!collapsed && <span>View Website</span>}
         </a>
         <button
-          onClick={() => signOut({ redirectUrl: "/" })}
           className={cn(
             "w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-white/50 hover:text-red-400 hover:bg-red-500/10 transition-all duration-150",
             collapsed && "justify-center px-2"
@@ -174,8 +168,8 @@ export function PortalLayout({ children, title }: PortalLayoutProps) {
               <Bell className="w-4.5 h-4.5" />
               <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-red-500" aria-label="New notifications" />
             </button>
-            <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-sm font-bold" aria-label={`${displayName} avatar`} title={displayName}>
-              {initials}
+            <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-sm font-bold" aria-label="Company avatar">
+              S
             </div>
           </div>
         </header>

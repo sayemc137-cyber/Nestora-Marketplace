@@ -91,14 +91,7 @@ router.post("/projects", async (req, res): Promise<void> => {
   }
 
   const slug = parsed.data.name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") + "-" + Date.now();
-  const type =
-    parsed.data.type === "apartment" ||
-    parsed.data.type === "villa" ||
-    parsed.data.type === "mixed" ||
-    parsed.data.type === "commercial"
-      ? parsed.data.type
-      : null;
-  const [project] = await db.insert(projectsTable).values({ ...parsed.data, slug, type }).returning();
+  const [project] = await db.insert(projectsTable).values({ ...parsed.data, slug }).returning();
   res.status(201).json(buildProjectResponse(project));
 });
 

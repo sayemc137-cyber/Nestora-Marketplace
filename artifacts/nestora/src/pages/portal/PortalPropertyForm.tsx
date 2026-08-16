@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { useRoute, useLocation } from "wouter";
 import {
   useGetProperty, useCreateProperty, useUpdateProperty,
@@ -105,47 +105,45 @@ export default function PortalPropertyForm() {
   const [saving, setSaving] = useState(false);
   const [formLoaded, setFormLoaded] = useState(!isEdit);
 
-  const { data: locations } = useListLocations(undefined, {
+  const { data: locations } = useListLocations({
     query: { queryKey: ["portalLocations"] },
   });
 
   const createMutation = useCreateProperty();
   const updateMutation = useUpdateProperty();
 
-  const { data: property } = useGetProperty(propertyId, {
+  useGetProperty(propertyId, {
     query: {
       enabled: isEdit && propertyId > 0,
       queryKey: ["portalProperty", propertyId],
+      onSuccess: (p: { title: string; description?: string | null; type: string; purpose: string; price: number; priceUnit: string; bedrooms?: number | null; bathrooms?: number | null; parkingSpots?: number | null; area?: number | null; floor?: number | null; totalFloors?: number | null; yearBuilt?: number | null; furnished?: string | null; facing?: string | null; locationId?: number | null; address?: string | null; videoUrl?: string | null; amenities?: string[] | null; status?: string | null }) => {
+        setForm({
+          title: p.title,
+          description: p.description ?? "",
+          type: p.type,
+          purpose: p.purpose as "buy" | "rent",
+          price: String(p.price),
+          priceUnit: p.priceUnit,
+          bedrooms: p.bedrooms != null ? String(p.bedrooms) : "",
+          bathrooms: p.bathrooms != null ? String(p.bathrooms) : "",
+          parkingSpots: p.parkingSpots != null ? String(p.parkingSpots) : "",
+          area: p.area != null ? String(p.area) : "",
+          floor: p.floor != null ? String(p.floor) : "",
+          totalFloors: p.totalFloors != null ? String(p.totalFloors) : "",
+          yearBuilt: p.yearBuilt != null ? String(p.yearBuilt) : "",
+          furnished: p.furnished ?? "",
+          facing: p.facing ?? "",
+          locationId: p.locationId != null ? String(p.locationId) : "",
+          address: p.address ?? "",
+          videoUrl: p.videoUrl ?? "",
+          mapsUrl: "",
+          amenities: p.amenities ?? [],
+          status: p.status ?? "available",
+        });
+        setFormLoaded(true);
+      },
     },
   });
-
-  useEffect(() => {
-    if (!property || !isEdit || formLoaded) return;
-    setForm({
-      title: property.title,
-      description: property.description ?? "",
-      type: property.type,
-      purpose: property.purpose as "buy" | "rent",
-      price: String(property.price),
-      priceUnit: property.priceUnit ?? "total",
-      bedrooms: property.bedrooms != null ? String(property.bedrooms) : "",
-      bathrooms: property.bathrooms != null ? String(property.bathrooms) : "",
-      parkingSpots: property.parkingSpots != null ? String(property.parkingSpots) : "",
-      area: property.area != null ? String(property.area) : "",
-      floor: property.floor != null ? String(property.floor) : "",
-      totalFloors: property.totalFloors != null ? String(property.totalFloors) : "",
-      yearBuilt: property.yearBuilt != null ? String(property.yearBuilt) : "",
-      furnished: property.furnished ?? "",
-      facing: property.facing ?? "",
-      locationId: property.locationId != null ? String(property.locationId) : "",
-      address: property.address ?? "",
-      videoUrl: "",
-      mapsUrl: "",
-      amenities: property.amenities ?? [],
-      status: property.status ?? "active",
-    });
-    setFormLoaded(true);
-  }, [property, isEdit, formLoaded]);
 
   const set = (k: keyof FormState, v: string) => setForm(f => ({ ...f, [k]: v }));
 
@@ -191,8 +189,8 @@ export default function PortalPropertyForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.title || !form.price || !form.locationId) {
-      toast({ title: "Required fields missing", description: "Title, price, and location are required.", variant: "destructive" });
+    if (!form.title || !form.price) {
+      toast({ title: "Required fields missing", description: "Title and price are required.", variant: "destructive" });
       return;
     }
     setSaving(true);
@@ -213,7 +211,7 @@ export default function PortalPropertyForm() {
         yearBuilt: form.yearBuilt ? parseInt(form.yearBuilt) : undefined,
         furnished: (form.furnished as never) || undefined,
         facing: form.facing || undefined,
-         locationId: parseInt(form.locationId),
+        locationId: form.locationId ? parseInt(form.locationId) : undefined,
         address: form.address || undefined,
         videoUrl: form.videoUrl || undefined,
         amenities: form.amenities.length ? form.amenities : undefined,
